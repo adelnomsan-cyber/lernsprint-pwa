@@ -47,11 +47,15 @@ MVP as specified (LS-01 to LS-06):
 - **Versioned JSON export/import** (schema version 1) with size, schema, reference and length
   validation, a conflict preview with an explicit choice per conflict, and a single transaction
   that writes either everything or nothing.
+- **Pronounce the German term** (LS-07) with the device's own voice: one button next to the word on
+  the review card and in the deck list, no audio files, no network request, and the button simply
+  does not appear on a device that cannot speak.
 - **Responsive, keyboard-operable UI**, reduced-motion support (system setting plus an in-app
   switch), visible focus, labelled controls, no third-party trackers or analytics.
 
 Out of scope for the MVP (see section 9): accounts, sync, sharing decks between devices, dark mode,
-audio pronunciation, spaced-repetition research beyond the specified practice scheduler.
+recorded audio or a pronunciation check, spaced-repetition research beyond the specified practice
+scheduler.
 
 ## 4. Architecture and trade-offs
 
@@ -128,8 +132,8 @@ no login and no seed script; the seed is created once when the IndexedDB databas
 ```bash
 npm run lint        # eslint, flat config
 npm run typecheck   # tsc --noEmit, strict
-npm run test        # vitest: 60 unit + integration + component tests
-npm run e2e         # playwright: 21 end-to-end tests (builds and previews first)
+npm run test        # vitest: 68 unit + integration + component tests
+npm run e2e         # playwright: 23 end-to-end tests (builds and previews first)
 npm run verify      # lint + typecheck + test + build + e2e
 node scripts/check-contrast.mjs   # WCAG contrast of the design tokens
 ```
@@ -141,6 +145,9 @@ what is *not* covered, are in [`docs/test-report.md`](docs/test-report.md).
 ## 8. Security and privacy
 
 - No backend, no account, no analytics, no third-party requests. The app loads only its own assets.
+- Pronunciation uses the browser's `speechSynthesis` with a German voice the device already has. The
+  app sends nothing; whether the platform voice itself is local or cloud-based is the platform's
+  decision, and the app works without it.
 - Imported card text is rendered as text through React's escaping; there is no `dangerouslySetInnerHTML`,
   no `eval` and no HTML parsing of user or imported content (covered by `tests/xss.test.tsx`).
 - Import files are limited to 5 MB and validated with zod: schema version, record counts, id
@@ -161,6 +168,8 @@ what is *not* covered, are in [`docs/test-report.md`](docs/test-report.md).
 - Lighthouse was not run in the build environment used for this repository, so no Lighthouse score
   is claimed. Production build sizes are measured and recorded in `docs/test-report.md`.
 - The interface has a light theme only; a dark theme is on the roadmap.
+- Pronunciation quality depends on the German voice the device has installed; there is no recorded
+  audio and no check of what the learner actually said.
 - Workbox precaches the whole app shell, including the (lazily loaded) route chunks, which is a
   deliberate trade-off for reliable offline use.
 - GitHub Actions are pinned to major version tags, not to commit SHAs; see

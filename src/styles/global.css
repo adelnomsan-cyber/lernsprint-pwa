@@ -533,9 +533,17 @@ textarea[aria-invalid='true'] {
   background: var(--color-surface);
 }
 
+.card-row__headline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+}
+
 .card-row__front {
   font-weight: 700;
-  margin-bottom: var(--space-1);
+  margin: 0;
 }
 
 .card-row__back {
@@ -575,6 +583,29 @@ textarea[aria-invalid='true'] {
   font-weight: 700;
   margin: 0;
   overflow-wrap: anywhere;
+}
+
+.review-card__headline {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-2);
+}
+
+.speak-button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border-radius: 999px;
+  color: var(--color-primary);
+}
+
+.speak-button:hover:not(:disabled) {
+  background: var(--color-primary-soft, rgba(13, 110, 253, 0.1));
 }
 
 .review-card__back {

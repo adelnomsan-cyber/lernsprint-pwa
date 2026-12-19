@@ -9,6 +9,9 @@ published GitHub Pages URL.
 2. **Review.** *Wiederholen* shows the first card. Press *Antwort anzeigen* (or space), then grade
    with *Nochmal / Schwer / Gut / Leicht* (or keys 1-4). Each button shows the next due date before
    you commit: *Nochmal* is ten minutes, *Gut* doubles the interval.
+2b. **Pronunciation.** The speaker next to the German term reads it with the device voice; the same
+   button sits next to each card in the deck editor. Nothing is downloaded: the browser's own German
+   voice does the work, and on a device without one the button is not shown.
 3. **Progress.** *Fortschritt* shows due cards, reviews today, the seven-day total and the chart.
 4. **Offline.** In DevTools set the network to *Offline* and reload: the app shell comes from the
    service worker, the offline banner appears, reviewing still works. Grade a card, reload again, go
@@ -26,6 +29,9 @@ published GitHub Pages URL.
   limit, no synchronous main-thread writes.
 - Why the service worker caches only the app shell: review state must survive cache eviction and
   belongs in a database, not in the HTTP cache.
+- How pronunciation works: `speechSynthesis` with a German voice chosen from what the device offers,
+  why the button is hidden rather than dead when the device cannot speak, and why this needs no
+  audio files, no account and no network.
 - How the scheduler works: the four rules, the 180 day cap, the daily new-card limit, and why it is a
   practice algorithm rather than a validated learning method.
 - How a failed import leaves no trace: one transaction, references re-checked inside it.

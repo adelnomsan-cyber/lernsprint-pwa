@@ -12,8 +12,8 @@ Reproduce with `npm run verify` (lint -> typecheck -> unit tests -> build -> e2e
 | --- | --- | --- |
 | Lint | `npm run lint` | 0 errors, 0 warnings |
 | Types | `npm run typecheck` | 0 errors (strict, `noUncheckedIndexedAccess`) |
-| Unit / integration / component | `npm run test` | 60 tests in 8 files, all passing |
-| End-to-end | `npm run e2e` | 21 tests in 5 files, all passing |
+| Unit / integration / component | `npm run test` | 68 tests in 10 files, all passing |
+| End-to-end | `npm run e2e` | 23 tests in 6 files, all passing |
 | Contrast | `node scripts/check-contrast.mjs` | 14 token pairs, all above WCAG 2.2 AA |
 | axe (real browser) | part of `npm run e2e` | 0 serious/critical findings |
 
@@ -28,6 +28,8 @@ Reproduce with `npm run verify` (lint -> typecheck -> unit tests -> build -> e2e
 | `tests/review-flow.test.tsx` | 5 | reveal then grade updates the stored card with the injected clock; double click records one review; empty state; live-region announcement; interval previews on the buttons |
 | `tests/xss.test.tsx` | 2 | LS-A4: script-like card text renders as literal text in review and deck editor, nothing executes |
 | `tests/a11y.test.tsx` | 5 | axe in jsdom (colour contrast excluded, it needs layout) on home, review before/after reveal, decks, progress, import/export |
+| `tests/speech.test.ts` | 5 | LS-07: a German voice is preferred over a remote one, no German voice returns nothing, the utterance carries `lang="de-DE"` and the picked voice, empty text does nothing, a browser without speech synthesis reports no support |
+| `tests/speak-button.test.tsx` | 2 | the button is absent on a device that cannot speak; pressing it reads the term once |
 | `tests/i18n-and-days.test.ts` | 8 | identical keys in both dictionaries; interpolation; unknown keys; local day in a time zone; last seven days; streak survives an empty current day |
 
 ## End-to-end tests (Chromium)
@@ -37,6 +39,7 @@ Reproduce with `npm run verify` (lint -> typecheck -> unit tests -> build -> e2e
 | `e2e/smoke.spec.ts` | 4 | German default, language toggle, review plus reload keeps progress, manifest and service worker are served |
 | `e2e/offline.spec.ts` | 2 | LS-A2: offline reload serves the app shell, an offline review is recorded, progress after going back online; offline banner appears and disappears |
 | `e2e/import.spec.ts` | 5 | broken JSON, 5 MB limit, unsupported version; import adds a deck; a conflicting id disables apply until a choice is made; both conflict resolutions |
+| `e2e/speech.spec.ts` | 2 | LS-07: the review card shows a pronunciation button and pressing it makes no request outside the app's own origin; the deck list offers the same control per card |
 | `e2e/keyboard.spec.ts` | 4 | LS-A5: keyboard-only review, space/1-4 shortcuts, keyboard-only import to the apply button, skip link |
 | `e2e/a11y.spec.ts` | 6 | axe with WCAG 2.2 AA tags and colour contrast on home, decks, progress, settings, import/export, review before and after revealing the answer |
 

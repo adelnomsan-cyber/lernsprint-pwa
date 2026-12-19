@@ -14,6 +14,9 @@ certification.
   the non-destructive choice.
 - Grading is announced in a polite live region; import results and search counts too.
 - Rating buttons show the resulting interval in text, so colour is never the only signal.
+- The pronunciation button is a real `<button>` with an accessible name that includes the term
+  ("Aussprache abspielen: die Schnittstelle"), a decorative icon hidden from screen readers, and it
+  is only rendered when the device can actually speak.
 - The bar chart is decorative (`aria-hidden`) with the same numbers in a visually hidden table and a
   visible text summary.
 - Visible focus ring (`:focus-visible`, 3 px, 7.28:1 against the surface); buttons and inputs are at

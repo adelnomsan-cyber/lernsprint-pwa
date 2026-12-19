@@ -6,6 +6,7 @@ import { PageHeader } from '../../components/PageHeader';
 import { useAnnouncer } from '../../components/Announcer';
 import { LIMITS } from '../../storage/schema';
 import type { Card, Locale } from '../../domain/types';
+import { SpeakButton } from '../../components/SpeakButton';
 import { useI18n } from '../../i18n';
 
 const PAGE_SIZE = 20;
@@ -264,7 +265,10 @@ export function DeckEditorPage() {
             <ul className="card-list">
               {cards.slice(0, visible).map((card) => (
                 <li className="card-row" key={card.id}>
-                  <p className="card-row__front">{card.front}</p>
+                  <div className="card-row__headline">
+                    <p className="card-row__front">{card.front}</p>
+                    <SpeakButton text={card.front} />
+                  </div>
                   <p className="card-row__back">{card.back}</p>
                   {card.tags.length > 0 ? (
                     <p className="card-row__tags">

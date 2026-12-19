@@ -126,6 +126,9 @@ export const en: Messages = {
     deleted: 'Card deleted.',
     nextDue: 'Next review',
   },
+  speech: {
+    play: 'Play pronunciation: {text}',
+  },
   review: {
     title: 'Review',
     lead: 'Reveal the answer and grade yourself. The next due date is computed locally.',

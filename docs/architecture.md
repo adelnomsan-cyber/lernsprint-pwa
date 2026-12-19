@@ -80,6 +80,11 @@ transaction aborts and nothing is written (covered by `tests/storage.test.ts`).
 
 ## Offline behaviour
 
+`src/lib/speech.ts` is a thin wrapper over the browser's `speechSynthesis`: it picks a German voice
+from the ones the device offers, sets the utterance language and rate, and does nothing at all when
+the browser cannot speak, so the button is simply not rendered. There is no audio file in the bundle
+and no request, which is why pronunciation also works offline.
+
 `vite-plugin-pwa` generates a Workbox service worker that precaches the built app shell and serves
 `index.html` as the navigation fallback. `registerType: 'prompt'` plus `skipWaiting: false` means a
 new build waits until the user presses "Update now" in the update banner, so a running review is

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useAppState } from '../../app/AppState';
 import { PageHeader } from '../../components/PageHeader';
 import { useAnnouncer } from '../../components/Announcer';
+import { SpeakButton } from '../../components/SpeakButton';
 import { buildQueue, sessionCards } from '../../domain/queue';
 import { previewInterval } from '../../domain/scheduling';
 import { RATINGS, type Card, type Rating } from '../../domain/types';
@@ -195,9 +196,12 @@ export function ReviewPage() {
 
           <article className="review-card" aria-labelledby="review-question" tabIndex={0}>
             <p className="review-card__label">{t('review.question')}</p>
-            <h2 className="review-card__front" id="review-question">
-              {currentCard.front}
-            </h2>
+            <div className="review-card__headline">
+              <h2 className="review-card__front" id="review-question">
+                {currentCard.front}
+              </h2>
+              <SpeakButton text={currentCard.front} />
+            </div>
             {currentCard.tags.length > 0 ? (
               <p className="cluster" style={{ margin: 0 }}>
                 {currentCard.tags.map((tag) => (
@@ -211,7 +215,10 @@ export function ReviewPage() {
             {revealed ? (
               <div className="stack stack--tight">
                 <p className="review-card__label">{t('review.answer')}</p>
-                <p className="review-card__back">{currentCard.back}</p>
+                <div className="review-card__headline">
+                  <p className="review-card__back">{currentCard.back}</p>
+                  <SpeakButton text={currentCard.front} />
+                </div>
               </div>
             ) : (
               <button type="button" className="button" onClick={() => setRevealed(true)}>

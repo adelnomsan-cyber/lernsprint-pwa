@@ -125,6 +125,9 @@ export const de = {
     deleted: 'Karte gelöscht.',
     nextDue: 'Nächste Wiederholung',
   },
+  speech: {
+    play: 'Aussprache abspielen: {text}',
+  },
   review: {
     title: 'Wiederholung',
     lead: 'Antwort aufdecken und einschätzen. Die nächste Fälligkeit wird lokal berechnet.',

@@ -25,8 +25,11 @@ lokal auf dem Gerät; ein Beispiel-Deck mit 30 Begriffen ist enthalten.
 - versionierten Export und Import als JSON (Schema-Version 1) mit Prüfung von Größe, Schema,
   Verweisen und Textlängen sowie einer Konfliktanzeige, bei der jeder Konflikt einzeln entschieden
   werden muss;
-- automatisierte Tests: 60 Unit-, Integrations- und Komponententests mit Vitest und
-  Testing Library, 21 End-to-End-Tests mit Playwright inklusive Offline- und Tastaturablauf,
+- Aussprache des deutschen Begriffs über die Stimme des Geräts (`speechSynthesis`): ein Knopf neben
+  dem Wort in der Wiederholung und in der Kartenliste, ohne Audiodateien, ohne Konto und ohne
+  Netzanfrage; auf Geräten ohne Sprachausgabe erscheint der Knopf nicht.
+- automatisierte Tests: 68 Unit-, Integrations- und Komponententests mit Vitest und
+  Testing Library, 23 End-to-End-Tests mit Playwright inklusive Offline- und Tastaturablauf,
   axe-Prüfungen auf den Kernseiten.
 
 **Stack:** React 19.3.1, TypeScript 5.9.3, Vite 7.3.8, eigenes CSS mit Design-Tokens (kein
@@ -80,8 +83,8 @@ Wichtig für Bewerbung und Gespräch, deshalb hier ausdrücklich:
 | --- | --- |
 | `npm run lint` | ohne Befund |
 | `npm run typecheck` | ohne Fehler (strict, `noUncheckedIndexedAccess`) |
-| `npm run test` | 60 Tests in 8 Dateien, alle grün |
-| `npm run e2e` | 21 Tests in 5 Dateien, alle grün (Chromium) |
+| `npm run test` | 68 Tests in 10 Dateien, alle grün |
+| `npm run e2e` | 23 Tests in 6 Dateien, alle grün (Chromium) |
 | axe (Playwright, WCAG 2.2 AA Tags) | keine seriösen oder kritischen Befunde auf Home, Decks, Review (vor und nach dem Aufdecken), Fortschritt, Einstellungen, Import/Export |
 | Kontraste der Design-Tokens | Text mindestens 7,53:1, Formularränder 4,63:1, Fokusring 7,28:1 |
 | Produktions-Build | `index` 260,3 kB (82,0 kB gzip), `vendor` 50,4 kB (17,8 kB gzip), Zod-Chunk 87,7 kB (25,0 kB gzip), CSS 12,3 kB (3,0 kB gzip) |
